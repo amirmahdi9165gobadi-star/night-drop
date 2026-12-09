@@ -1,22 +1,86 @@
+<div dir="rtl">
+
+# 🌙 NightDrop — زمان‌بند هوشمند دانلود شبانه و اتوماسیون اندروید
+
+اپلیکیشن **NightDrop** یک ابزار اندرویدی برای **زمان‌بندی خودکار دانلودهای شبانه** و **ساخت و اجرای توالی‌های اتوماسیون درون‌برنامه‌ای (ماکرو)** است. با کمک این برنامه می‌توانید دانلود فایل‌ها یا اجرای سناریوهای تکراری را به صورت کاملاً خودکار به ساعات رایگان یا کم‌ترافیک شبانه بسپارید.
+
+---
+
+## 📥 دانلود مستقیم اپلیکیشن (APK)
+
+برای دریافت و نصب آخرین نسخه عمومی برنامه، از دکمه یا لینک مستقیم زیر استفاده کنید:
+
 <div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+
+[![دانلود NightDrop APK](https://img.shields.io/badge/Download_APK-NightDrop_Latest-2ea44f?style=for-the-badge&logo=android&logoColor=white)](https://github.com/amirmahdi9165gobadi-star/night-drop/releases/latest/download/NightDrop.apk)
+
+🔗 **[دانلود مستقیم فایل NightDrop.apk](https://github.com/amirmahdi9165gobadi-star/night-drop/releases/latest/download/NightDrop.apk)** | 📦 **[مشاهده تمام نسخه‌ها (Releases)](https://github.com/amirmahdi9165gobadi-star/night-drop/releases)**
+
 </div>
 
-# Run and deploy your AI Studio app
+---
 
-This contains everything you need to run your app locally.
+## ✨ قابلیت‌های کلیدی
 
-View your app in AI Studio: https://ai.studio/apps/dc36b21b-18f7-4142-8d6d-a4f30af2d589
+- ⏰ **زمان‌بندی دقیق شروع و پایان دانلود:** شروع خودکار دانلود در ساعت مشخص و توقف خودکار در زمان پایان (Cutoff) برای جلوگیری از مصرف حجم روزانه.
+- 🔆 **بیدار کردن صفحه و اجرا در حالت قفل:** اجرای وظایف زمان‌بندی‌شده حتی در زمان خاموش بودن صفحه نمایش (`WakeExecutionActivity`).
+- 🎯 **ضبط‌کننده شناور ماکرو (Floating Recorder):** ثبت آسان مراحل لمس و تعاملات درون‌برنامه‌ای با دکمه شناور روی صفحه.
+- 🤖 **اجرای خودکار سناریوهای اتوماسیون:** بازپخش دقیق مراحل ضبط‌شده از طریق سرویس دسترسی اندروید (`MacroAccessibilityService`).
+- 🔄 **پایداری پس از ری‌استارت:** بازیابی و زمان‌بندی مجدد وظایف پس از راه‌اندازی مجدد دستگاه (`BootReceiver`).
+- 🎨 **رابط کاربری مدرن:** طراحی‌شده با Jetpack Compose و Material 3.
 
-## Run Locally
+---
 
-**Prerequisites:**  [Android Studio](https://developer.android.com/studio)
+## 📋 پیش‌نیازها
 
+- سیستم‌عامل **اندروید ۷.۰ (API 24)** یا بالاتر
+- دسترسی به اینترنت در زمان اجرای دانلودها
+- فضای ذخیره‌سازی کافی برای فایل‌های دانلودی
 
-1. Open Android Studio
-2. Select **Open** and choose the directory containing this project
-3. Allow Android Studio to fix any incompatibilities as it imports the project.
-4. Create a file named `.env` in the project directory and set `GEMINI_API_KEY` in that file to your Gemini API key (see `.env.example` for an example)
-5. Remove this line from the app's `build.gradle.kts` file: `signingConfig = signingConfigs.getByName("debugConfig")`
-6. Run the app on an emulator or physical device
-7. If you have already published your app in AI Studio, please [request upload key reset](https://support.google.com/googleplay/android-developer/answer/9842756#zippy=%2Crequest-an-upload-key-reset) in Google Play Console.
+---
+
+## 🛠️ راهنمای نصب قدم‌به‌قدم
+
+1. روی دکمه **[دانلود مستقیم فایل NightDrop.apk](https://github.com/amirmahdi9165gobadi-star/night-drop/releases/latest/download/NightDrop.apk)** کلیک کنید تا فایل نصبی دانلود شود.
+2. فایل `NightDrop.apk` را از بخش دانلودهای مرورگر یا مدیریت فایل گوشی باز کنید.
+3. در صورت درخواست سیستم‌عامل، گزینه **نصب از منابع ناشناس (Install Unknown Apps)** را برای مرورگر یا مدیریت فایل خود فعال کنید.
+4. دکمه **Install (نصب)** را بزنید و پس از پایان نصب، برنامه را اجرا کنید.
+
+---
+
+## 🔐 دسترسی‌های مورد نیاز و دلیل استفاده
+
+برای عملکرد صحیح زمان‌بند شبانه و اتوماسیون، برنامه در اولین اجرا یا هنگام فعال‌سازی قابلیت‌ها ممکن است دسترسی‌های زیر را درخواست کند:
+
+| دسترسی | کاربرد در برنامه |
+| :--- | :--- |
+| **سرویس دسترسی (Accessibility Service)** | برای اجرای خودکار مراحل و ماکروهای ضبط‌شده روی صفحه |
+| **نمایش روی سایر برنامه‌ها (Display Over Other Apps)** | برای نمایش پنجره و دکمه شناور ضبط‌کننده ماکرو |
+| **آلارم‌های دقیق (Alarms & Reminders)** | برای شروع و توقف دانلود در ساعت دقیق شبانه |
+| **نادیده گرفتن بهینه‌سازی باتری (Battery Optimization)** | برای جلوگیری از بسته شدن سرویس دانلود در پس‌زمینه توسط سیستم |
+| **اعلان‌ها (Notifications)** | برای نمایش وضعیت اجرای دانلود و هشدارهای زمان‌بندی |
+
+---
+
+## 🚀 نحوه استفاده
+
+1. **تنظیم دسترسی‌ها:** پس از ورود به برنامه، دسترسی‌های پیشنهادی (به‌ویژه بهینه‌سازی باتری، آلارم دقیق و در صورت نیاز سرویس دسترسی و پنجره شناور) را فعال کنید.
+2. **ثبت دانلود یا سناریو:**
+   - لینک دانلود یا تنظیمات زمان‌بندی خود را در برنامه وارد کنید.
+   - برای اتوماسیون درون‌برنامه‌ای، **ضبط‌کننده شناور** را فعال کرده و مراحل مورد نظر خود را ضبط و ذخیره کنید.
+3. **تعیین بازه زمانی شبانه:** ساعت شروع و ساعت پایان (Cutoff) را مشخص نمایید.
+4. **فعال‌سازی زمان‌بند:** برنامه را در حالت آماده بگذارید؛ NightDrop در ساعت مقرر دستگاه را بیدار کرده، سناریو یا دانلود را اجرا می‌کند و در زمان پایان متوقف می‌شود.
+
+---
+
+## 🏗️ ساخت پروژه از سورس (برای توسعه‌دهندگان)
+
+- **زبان:** Kotlin (Jetpack Compose)
+- **حداقل SDK:** 24 | **هدف SDK:** 36
+- برای ساخت فایل APK با Gradle:
+  ```bash
+  ./gradlew assembleDebug
+  ```
+- همچنین با هر بار Push روی شاخه `main`، ورک‌فلو GitHub Actions به صورت خودکار فایل `NightDrop.apk` را ساخته و در بخش **Releases** منتشر می‌کند.
+
+</div>
