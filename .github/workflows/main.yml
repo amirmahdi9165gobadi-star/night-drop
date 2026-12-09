@@ -3,7 +3,11 @@ name: Build NightDrop APK
 on:
   push:
     branches: [ main, master ]
+    tags: [ 'v*' ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -23,8 +27,21 @@ jobs:
         run: keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
       - name: Build Debug APK
         run: gradle assembleDebug
-      - name: Upload APK
+      - name: Prepare Release APK
+        run: cp app/build/outputs/apk/debug/*.apk NightDrop.apk
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: NightDrop-APK
-          path: app/build/outputs/apk/debug/*.apk
+          path: NightDrop.apk
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: NightDrop v1.0.0
+          body: |
+            نسخه عمومی اپلیکیشن NightDrop (زمان‌بند دانلود شبانه و اتوماسیون هوشمند).
+            فایل NightDrop.apk را مستقیماً از بخش Assets زیر دانلود و نصب کنید.
+          files: NightDrop.apk
+          prerelease: false
+          draft: false
